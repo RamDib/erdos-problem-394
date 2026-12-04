@@ -1,0 +1,252 @@
+name = "erdos394"
+version = "0.1.0"
+moreLeanArgs = ["-DwarningAsError=true"]
+defaultTargets = ["Erdos394", "SelbergSieve", "SelbergProgressions", "SelbergNormalizer", "CRTFourthMoment", "CRTUnitFractions", "CRTUnitQuantile", "CRTUnitQuantileProducts", "CRTUnitQuantileRows", "ArithmeticMeanBlock", "OriginalGrouped", "OriginalClassData", "DiagonalFourth", "SaturatedRecovery", "StrictFourth", "StrictRankSum", "TupleLabeling", "GroupedDistinct", "UpperShellBlock", "UpperRankinShell", "LowerPrimeBlock", "PatternGrowth", "DyadicPrimeSupply", "FirstHitGrid", "StrongLower", "SaturatedMatrixRecovery", "CRTRareRelation", "UpperCutoffAssembly", "MomentTailUniform", "ArithmeticTilt", "UpperFromTwistMean", "CRTFirstPositive", "SaturatedCRTRecovery", "SaturatedDigitSum", "SaturatedOpenTransfer", "OriginalFrequency", "OpenTransfer", "GeometricTransfer", "UpperTwistBridge", "FirstRepUniform", "FullRankGrouped", "StrictHaarStratum", "MomentScales", "RealCutoff", "UniformStrata", "UpperActivePhases", "CRTFirstReindex", "UpperFromPrimeFirst", "EndpointChecks", "MomentPartition", "OriginalMoment", "StrongOrder", "StrongAudit", "ShiftArithmetic", "ShiftAudit", "ShiftCRTFirstReindex", "ShiftDefs", "ShiftEndpointChecks", "ShiftFirstCore", "ShiftFullRank", "ShiftGrouped", "ShiftLowerStrong", "ShiftLowerTickets", "ShiftMomentPartition", "ShiftOrder", "ShiftOriginalMoment", "ShiftPatternChecks", "ShiftPatterns", "ShiftPrimeFirst", "ShiftRealCutoff", "ShiftSaturated", "ShiftStrictSum", "ShiftStrongUpper", "ShiftTransfer", "ShiftUpperActivePhases", "ShiftUpperCutoffAssembly", "ShiftUpperFromPrimeFirst", "ShiftUpperFromTwistMean", "ShiftUpperRankinShell", "ShiftUpperShellBlock", "ShiftUpperTwistBridge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "Erdos394"
+
+[[lean_lib]]
+name = "SelbergSieve"
+
+[[lean_lib]]
+name = "SelbergProgressions"
+
+[[lean_lib]]
+name = "SelbergNormalizer"
+
+[[lean_lib]]
+name = "CRTFourthMoment"
+
+[[lean_lib]]
+name = "CRTUnitFractions"
+
+[[lean_lib]]
+name = "CRTUnitQuantile"
+
+[[lean_lib]]
+name = "CRTUnitQuantileProducts"
+
+[[lean_lib]]
+name = "CRTUnitQuantileRows"
+
+[[lean_lib]]
+name = "ArithmeticMeanBlock"
+
+[[lean_lib]]
+name = "OriginalGrouped"
+
+[[lean_lib]]
+name = "OriginalClassData"
+
+[[lean_lib]]
+name = "DiagonalFourth"
+
+[[lean_lib]]
+name = "SaturatedRecovery"
+
+[[lean_lib]]
+name = "StrictFourth"
+
+[[lean_lib]]
+name = "StrictRankSum"
+
+[[lean_lib]]
+name = "TupleLabeling"
+
+[[lean_lib]]
+name = "GroupedDistinct"
+
+[[lean_lib]]
+name = "UpperShellBlock"
+
+[[lean_lib]]
+name = "UpperRankinShell"
+
+[[lean_lib]]
+name = "LowerPrimeBlock"
+
+[[lean_lib]]
+name = "PatternGrowth"
+
+[[lean_lib]]
+name = "DyadicPrimeSupply"
+
+[[lean_lib]]
+name = "FirstHitGrid"
+
+[[lean_lib]]
+name = "StrongLower"
+
+[[lean_lib]]
+name = "SaturatedMatrixRecovery"
+
+[[lean_lib]]
+name = "CRTRareRelation"
+
+[[lean_lib]]
+name = "UpperCutoffAssembly"
+
+[[lean_lib]]
+name = "MomentTailUniform"
+
+[[lean_lib]]
+name = "ArithmeticTilt"
+
+[[lean_lib]]
+name = "UpperFromTwistMean"
+
+[[lean_lib]]
+name = "CRTFirstPositive"
+
+[[lean_lib]]
+name = "SaturatedCRTRecovery"
+
+[[lean_lib]]
+name = "SaturatedDigitSum"
+
+[[lean_lib]]
+name = "SaturatedOpenTransfer"
+
+[[lean_lib]]
+name = "OriginalFrequency"
+
+[[lean_lib]]
+name = "OpenTransfer"
+
+[[lean_lib]]
+name = "GeometricTransfer"
+
+[[lean_lib]]
+name = "UpperTwistBridge"
+
+[[lean_lib]]
+name = "FirstRepUniform"
+
+[[lean_lib]]
+name = "FullRankGrouped"
+
+[[lean_lib]]
+name = "StrictHaarStratum"
+
+[[lean_lib]]
+name = "MomentScales"
+
+[[lean_lib]]
+name = "RealCutoff"
+
+[[lean_lib]]
+name = "UniformStrata"
+
+[[lean_lib]]
+name = "UpperActivePhases"
+
+[[lean_lib]]
+name = "CRTFirstReindex"
+
+[[lean_lib]]
+name = "UpperFromPrimeFirst"
+
+[[lean_lib]]
+name = "EndpointChecks"
+
+[[lean_lib]]
+name = "MomentPartition"
+
+[[lean_lib]]
+name = "OriginalMoment"
+
+[[lean_lib]]
+name = "StrongOrder"
+
+[[lean_lib]]
+name = "StrongAudit"
+
+[[lean_lib]]
+name = "ShiftArithmetic"
+
+[[lean_lib]]
+name = "ShiftAudit"
+
+[[lean_lib]]
+name = "ShiftCRTFirstReindex"
+
+[[lean_lib]]
+name = "ShiftDefs"
+
+[[lean_lib]]
+name = "ShiftEndpointChecks"
+
+[[lean_lib]]
+name = "ShiftFirstCore"
+
+[[lean_lib]]
+name = "ShiftFullRank"
+
+[[lean_lib]]
+name = "ShiftGrouped"
+
+[[lean_lib]]
+name = "ShiftLowerStrong"
+
+[[lean_lib]]
+name = "ShiftLowerTickets"
+
+[[lean_lib]]
+name = "ShiftMomentPartition"
+
+[[lean_lib]]
+name = "ShiftOrder"
+
+[[lean_lib]]
+name = "ShiftOriginalMoment"
+
+[[lean_lib]]
+name = "ShiftPatternChecks"
+
+[[lean_lib]]
+name = "ShiftPatterns"
+
+[[lean_lib]]
+name = "ShiftPrimeFirst"
+
+[[lean_lib]]
+name = "ShiftRealCutoff"
+
+[[lean_lib]]
+name = "ShiftSaturated"
+
+[[lean_lib]]
+name = "ShiftStrictSum"
+
+[[lean_lib]]
+name = "ShiftStrongUpper"
+
+[[lean_lib]]
+name = "ShiftTransfer"
+
+[[lean_lib]]
+name = "ShiftUpperActivePhases"
+
+[[lean_lib]]
+name = "ShiftUpperCutoffAssembly"
+
+[[lean_lib]]
+name = "ShiftUpperFromPrimeFirst"
+
+[[lean_lib]]
+name = "ShiftUpperFromTwistMean"
+
+[[lean_lib]]
+name = "ShiftUpperRankinShell"
+
+[[lean_lib]]
+name = "ShiftUpperShellBlock"
+
+[[lean_lib]]
+name = "ShiftUpperTwistBridge"
