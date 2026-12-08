@@ -1,7 +1,7 @@
 name = "erdos394"
 version = "0.1.0"
 moreLeanArgs = ["-DwarningAsError=true"]
-defaultTargets = ["Erdos394", "SelbergSieve", "SelbergProgressions", "SelbergNormalizer", "CRTFourthMoment", "CRTUnitFractions", "CRTUnitQuantile", "CRTUnitQuantileProducts", "CRTUnitQuantileRows", "ArithmeticMeanBlock", "OriginalGrouped", "OriginalClassData", "DiagonalFourth", "SaturatedRecovery", "StrictFourth", "StrictRankSum", "TupleLabeling", "GroupedDistinct", "UpperShellBlock", "UpperRankinShell", "LowerPrimeBlock", "PatternGrowth", "DyadicPrimeSupply", "FirstHitGrid", "StrongLower", "SaturatedMatrixRecovery", "CRTRareRelation", "UpperCutoffAssembly", "MomentTailUniform", "ArithmeticTilt", "UpperFromTwistMean", "CRTFirstPositive", "SaturatedCRTRecovery", "SaturatedDigitSum", "SaturatedOpenTransfer", "OriginalFrequency", "OpenTransfer", "GeometricTransfer", "UpperTwistBridge", "FirstRepUniform", "FullRankGrouped", "StrictHaarStratum", "MomentScales", "RealCutoff", "UniformStrata", "UpperActivePhases", "CRTFirstReindex", "UpperFromPrimeFirst", "EndpointChecks", "MomentPartition", "OriginalMoment", "StrongOrder", "StrongAudit", "ShiftArithmetic", "ShiftAudit", "ShiftCRTFirstReindex", "ShiftDefs", "ShiftEndpointChecks", "ShiftFirstCore", "ShiftFullRank", "ShiftGrouped", "ShiftLowerStrong", "ShiftLowerTickets", "ShiftMomentPartition", "ShiftOrder", "ShiftOriginalMoment", "ShiftPatternChecks", "ShiftPatterns", "ShiftPrimeFirst", "ShiftRealCutoff", "ShiftSaturated", "ShiftStrictSum", "ShiftStrongUpper", "ShiftTransfer", "ShiftUpperActivePhases", "ShiftUpperCutoffAssembly", "ShiftUpperFromPrimeFirst", "ShiftUpperFromTwistMean", "ShiftUpperRankinShell", "ShiftUpperShellBlock", "ShiftUpperTwistBridge"]
+defaultTargets = ["Erdos394", "SelbergSieve", "SelbergProgressions", "SelbergNormalizer", "CRTFourthMoment", "CRTUnitFractions", "CRTUnitQuantile", "CRTUnitQuantileProducts", "CRTUnitQuantileRows", "ArithmeticMeanBlock", "OriginalGrouped", "OriginalClassData", "DiagonalFourth", "SaturatedRecovery", "StrictFourth", "StrictRankSum", "TupleLabeling", "GroupedDistinct", "UpperShellBlock", "UpperRankinShell", "LowerPrimeBlock", "PatternGrowth", "DyadicPrimeSupply", "FirstHitGrid", "StrongLower", "SaturatedMatrixRecovery", "CRTRareRelation", "UpperCutoffAssembly", "MomentTailUniform", "ArithmeticTilt", "UpperFromTwistMean", "CRTFirstPositive", "SaturatedCRTRecovery", "SaturatedDigitSum", "SaturatedOpenTransfer", "OriginalFrequency", "OpenTransfer", "GeometricTransfer", "UpperTwistBridge", "FirstRepUniform", "FullRankGrouped", "StrictHaarStratum", "MomentScales", "RealCutoff", "UniformStrata", "UpperActivePhases", "CRTFirstReindex", "UpperFromPrimeFirst", "EndpointChecks", "MomentPartition", "OriginalMoment", "StrongOrder", "StrongAudit", "ShiftArithmetic", "ShiftAudit", "ShiftCRTFirstReindex", "ShiftDefs", "ShiftEndpointChecks", "ShiftFirstCore", "ShiftFullRank", "ShiftGrouped", "ShiftLowerStrong", "ShiftLowerTickets", "ShiftMomentPartition", "ShiftOrder", "ShiftOriginalMoment", "ShiftPatternChecks", "ShiftPatterns", "ShiftPrimeFirst", "ShiftRealCutoff", "ShiftSaturated", "ShiftStrictSum", "ShiftStrongUpper", "ShiftTransfer", "ShiftUpperActivePhases", "ShiftUpperCutoffAssembly", "ShiftUpperFromPrimeFirst", "ShiftUpperFromTwistMean", "ShiftUpperRankinShell", "ShiftUpperShellBlock", "ShiftUpperTwistBridge", "WeightedConcentration", "WeightedWindow", "WeightedOrderEndpoints", "Prop2DyadicMoments", "Prop2PowerTail", "Prop2FractionalMoments", "ABCExtension", "WeightedEulerLower", "WeightedPrimeLower", "WeightedOrderLower", "WeightedShellUpper", "WeightedTiltUpper", "WeightedRoughCost", "Prop2Bonferroni", "WeightedPaperWindow", "WeightedFiberBridge", "WeightedAdaptiveFiber", "WeightedCutoffReduction", "WeightedMomentAssembly", "WeightedShellSummation", "WeightedUpperFinal", "WeightedFullOrder", "Prop2FirstHitLimit", "Prop2TwistedLimit", "Prop2LocalConfigurations", "WeightedRealConcentration", "Prop2CRTCountLaw", "Prop2CRTEndpoints", "Prop2CountAssembly", "Prop2CountDecay", "Prop2CountExpansion", "Prop2CountLimit", "Prop2CountStrata", "Prop2CountTransfer", "Prop2CountWords", "Prop2JointArcs", "Prop2MixedPoisson", "Prop2PoissonLaw", "Prop2PoissonVariation", "Prop2TwistedCRT", "Prop2BoundaryAtoms", "Prop2WindowEndpoints"]
 
 [[require]]
 name = "mathlib"
@@ -250,3 +250,129 @@ name = "ShiftUpperShellBlock"
 
 [[lean_lib]]
 name = "ShiftUpperTwistBridge"
+
+[[lean_lib]]
+name = "WeightedConcentration"
+
+[[lean_lib]]
+name = "WeightedWindow"
+
+[[lean_lib]]
+name = "WeightedOrderEndpoints"
+
+[[lean_lib]]
+name = "Prop2DyadicMoments"
+
+[[lean_lib]]
+name = "Prop2PowerTail"
+
+[[lean_lib]]
+name = "Prop2FractionalMoments"
+
+[[lean_lib]]
+name = "ABCExtension"
+
+[[lean_lib]]
+name = "WeightedEulerLower"
+
+[[lean_lib]]
+name = "WeightedPrimeLower"
+
+[[lean_lib]]
+name = "WeightedOrderLower"
+
+[[lean_lib]]
+name = "WeightedShellUpper"
+
+[[lean_lib]]
+name = "WeightedTiltUpper"
+
+[[lean_lib]]
+name = "WeightedRoughCost"
+
+[[lean_lib]]
+name = "Prop2Bonferroni"
+
+[[lean_lib]]
+name = "WeightedPaperWindow"
+
+[[lean_lib]]
+name = "WeightedFiberBridge"
+
+[[lean_lib]]
+name = "WeightedAdaptiveFiber"
+
+[[lean_lib]]
+name = "WeightedCutoffReduction"
+
+[[lean_lib]]
+name = "WeightedMomentAssembly"
+
+[[lean_lib]]
+name = "WeightedShellSummation"
+
+[[lean_lib]]
+name = "WeightedUpperFinal"
+
+[[lean_lib]]
+name = "WeightedFullOrder"
+
+[[lean_lib]]
+name = "Prop2FirstHitLimit"
+
+[[lean_lib]]
+name = "Prop2TwistedLimit"
+
+[[lean_lib]]
+name = "Prop2LocalConfigurations"
+
+[[lean_lib]]
+name = "WeightedRealConcentration"
+
+[[lean_lib]]
+name = "Prop2CRTCountLaw"
+
+[[lean_lib]]
+name = "Prop2CRTEndpoints"
+
+[[lean_lib]]
+name = "Prop2CountAssembly"
+
+[[lean_lib]]
+name = "Prop2CountDecay"
+
+[[lean_lib]]
+name = "Prop2CountExpansion"
+
+[[lean_lib]]
+name = "Prop2CountLimit"
+
+[[lean_lib]]
+name = "Prop2CountStrata"
+
+[[lean_lib]]
+name = "Prop2CountTransfer"
+
+[[lean_lib]]
+name = "Prop2CountWords"
+
+[[lean_lib]]
+name = "Prop2JointArcs"
+
+[[lean_lib]]
+name = "Prop2MixedPoisson"
+
+[[lean_lib]]
+name = "Prop2PoissonLaw"
+
+[[lean_lib]]
+name = "Prop2PoissonVariation"
+
+[[lean_lib]]
+name = "Prop2TwistedCRT"
+
+[[lean_lib]]
+name = "Prop2BoundaryAtoms"
+
+[[lean_lib]]
+name = "Prop2WindowEndpoints"

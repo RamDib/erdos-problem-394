@@ -9,9 +9,9 @@ import Mathlib.Tactic
 
 This file proves the finite arithmetic behind the CRT root construction, the
 adaptive divisor step, the dyadic summation lemma, and the implications of the
-sharp-order bounds. The sharp-order theorem is stated separately; the sieve,
-the uniform unit-twist moment estimate and the Brun–Titchmarsh lower-bound
-argument in the accompanying manuscript are not asserted as Lean theorems.
+sharp-order bounds. See `StrongOrder` for the complete sharp-order theorem
+and `ShiftOrder` for fixed shift sets. The final statements and their
+dependencies are audited in `StrongAudit` and `ShiftAudit`.
 -/
 
 open scoped BigOperators Topology

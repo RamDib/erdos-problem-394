@@ -1,0 +1,684 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=.25em,topsep=.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\asympk}{\asymp_k}
+\newcommand{\llk}{\ll_k}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\title{The order of the mean least start of a\\divisible block of consecutive integers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(k\ge2\), let \(t_k(n)\) be the least positive start of a block
+of \(k\) consecutive integers whose product is divisible by \(n\).
+We prove that its summatory function has order
+\(X^2/(\log X)^{1-1/k}\) for every fixed \(k\). The key input in
+the upper bound is a uniform first-hit estimate for a finite family
+of CRT sums with independent unit twists. An adaptive partition by
+the size of the smooth part removes the loss from a single smoothness
+cutoff. We also give a Poisson limit for the twisted model and a
+weighted version of the mean bound.
+\end{abstract}
+
+\section{The problem and the result}
+
+Write
+\[
+ P_k(m)=\prod_{i=0}^{k-1}(m+i),\qquad
+ t_k(n)=\min\{m\in\Z_{\ge1}:n\mid P_k(m)\},\qquad
+ S_k(X)=\sum_{1\le n\le X}t_k(n).
+\]
+The set in the minimum is nonempty because \(n\mid P_k(n)\).
+
+\begin{theorem}\label{thm:main}
+For every fixed integer \(k\ge2\) and all sufficiently large \(X\),
+\[
+ S_k(X)\asympk \frac{X^2}{(\log X)^{1-1/k}}.
+\]
+The two implicit constants may depend on \(k\).
+\end{theorem}
+
+In particular, the exponent \(c=1/2\) in
+\(S_2(X)\ll X^2/(\log X)^c\) holds and is best possible. In particular, the stronger little-(o)
+estimate with any logarithmic exponent in ((1/2,log 2)) is false.
+Also, for each fixed \(k\ge2\),
+\[
+ \frac{S_{k+1}(X)}{S_k(X)}
+ \llk (\log X)^{-1/[k(k+1)]}\longrightarrow 0.
+\]
+The existence of some positive \(c\) and the little-\(o\) comparison
+are the two questions catalogued as Erd\H{o}s Problem 394
+\cite{eh,problem394}; a qualitative solution is already public
+\cite{snyder}. The theorem concerns the quantitative order up to
+constants; it does not determine an asymptotic constant. It does
+not settle the separate factorial-modulus question of Erd\H{o}s and
+Hall.
+For \(k=2\), the order in Theorem~\ref{thm:main} was proposed in
+\cite{pickhardt}, which also gives a lower bound with a further
+\(\log\log X\) in the denominator.
+
+\paragraph{Conventions.} \(\T=\mathbb R/\Z\), with normalized Haar
+measure; \(\{z\}\in[0,1)\) is the representative of \(z\in\T\).
+Write \(\varphi\) for Euler's totient function, and \(\omega(n)\)
+for the number of distinct primes dividing \(n\). A positive
+integer is \(z\)-smooth if all its prime factors are at most \(z\),
+and \(z\)-rough if they are all greater than \(z\); \(1\) satisfies
+both conditions. All logarithms are natural. We use
+Vinogradov notation with subscripts for parameter dependence.
+
+\section{A uniform estimate for twisted CRT sums}\label{sec:crt}
+
+\begin{proposition}\label{prop:crt}
+Fix \(k\ge2\), put \(D=\{0,1,\dots,k-1\}\), and let
+\(q_1,\ldots,q_m\) be pairwise coprime prime powers with
+\(q_i\ge k\). Let \(U_i\) be independent, each uniformly distributed
+among the fractions \(a/q_i\) with \(a\) a unit modulo \(q_i\),
+viewed in \(\T\). For \(L=k^m-1\) and \(m\ge1\), define
+\[
+ \mathcal A=D^m\setminus\{0\},\qquad
+ F=\min_{b\in\mathcal A}\left\{\sum_{i=1}^m b_iU_i\right\}.
+\]
+The points indexed by \(\mathcal A\) are distinct and nonzero.
+Uniformly in the prime powers, \(\E F\llk 1/L\).
+More precisely, \(LF\) converges in law to a mean-one exponential
+and \(\E(LF)\to1\) as \(m\to\infty\), uniformly in the prime powers.
+There exists \(\delta_k>0\) such that, for any fixed
+\(0\le\beta\le1+\delta_k\),
+\[
+ \E F^\beta \ll_{k,\beta} L^{-\beta}.
+\]
+\end{proposition}
+
+The first-hit estimate uses a random unit multiplier of the CRT
+set, keeping the prime powers fixed. This is a different
+averaging convention from taking spacings of CRT sets along a
+sequence of moduli \cite{gk}. Our count of rank-deficient patterns
+uses the same type of finite-grid argument that occurs for random
+subset sums over a prime field \cite{matang}.
+
+\begin{proof}
+If \(\sum_i(b_i-b'_i)U_i=0\) in \(\T\), multiply by \(\prod_iq_i\)
+and reduce modulo \(q_i\) to obtain \(b_i-b'_i=0\bmod q_i\).
+The difference has absolute value less than \(q_i\). Taking
+\(b'=0\) proves the nonzero assertion as well.
+
+\smallskip
+\noindent\textit{Frequent column patterns.}
+Arrange \(j\) distinct labels as rows of a \(j\times m\) matrix,
+with \(j\) fixed. Choose a small fixed \(\eta>0\) and call a pattern
+in \(D^j\) frequent if it occurs at least \(\eta m/k^j\) times.
+There are fewer than \(\eta m\) columns with nonfrequent patterns.
+Let \(W\subseteq\Q^j\) be the span of the frequent patterns, of
+rank \(r\). The set of possible \(W\) is finite for fixed \(k,j\).
+Choose \(r\) linearly independent frequent patterns. For each
+selected pattern \(v\), sum the variables \(U_i\) in its group to
+obtain a single independent phase \(Z_v\). By CRT this phase is a
+uniform unit fraction modulo the product \(Q_v\) of that group's
+prime powers. The other group phases, or their underlying
+variables, can be conditioned on; they are independent of the
+selected phases.
+
+For a product \(Q\) of \(t\) distinct-prime powers,
+inclusion--exclusion shows that
+\[
+ \left|\#\{1\le a\le yQ:(a,Q)=1\}-y\varphi(Q)\right|\le 2^t
+ \quad (0\le y\le1).
+\]
+The ordered primes satisfy \(p_i\ge i+1\), so that
+\(\varphi(Q)\ge t!\). A quantile coupling with a Haar fraction
+then changes a selected phase by at most \(O((2^t+1)/\varphi(Q))\)
+in the usual distance in \([0,1]\). This follows by coupling the
+inverse distribution functions at the same uniform quantile and
+using the displayed bound on the cumulative distribution; the
+extra \(1/\varphi(Q)\) accommodates the jumps.
+Since every selected group has \(t\ge\eta m/k^j\), replacing
+all selected phases by independent Haar phases moves each row
+phase on the circle by at most
+\[
+ \epsilon_m\ll_{k,j,\eta} \exp(-c_{k,j,\eta}m\log(2+m)).
+\]
+In this Haar model, any set of coordinate projections on \(W\)
+that are linearly independent gives independent uniform row
+phases, conditionally on the unselected variables. Indeed, the
+integer matrix of these projections defines a surjective map of
+tori, and sends Haar measure to Haar measure. This surjectivity
+follows already from surjectivity of its real linear lift.
+A row whose projection on \(W\) is zero is unchanged by the
+coupling. Each other row is conditionally uniform in the Haar
+model. Thus the difference in probability for any conjunction
+of a fixed number of interval tests is \(O_{k,j,\eta}(\epsilon_m)\),
+by a union bound over the interval endpoints. The same is true
+for an expectation of a product of at most four centered
+indicators, by expansion.
+
+
+\smallskip
+\noindent\textit{Counting deficient configurations.}
+Set \(T_W=\#(W\cap D^j)\). Selecting \(r\) pivot coordinate
+projections gives \(T_W\le k^r\). For a fixed \(W\), all but
+fewer than \(\eta m\) columns are in \(W\cap D^j\), so the number
+of ordered row configurations is at most
+\[
+ T_W^m\sum_{v\le\eta m}\binom mv k^{jv}
+ \le T_W^m\exp(g(\eta)m),
+ \qquad g(\eta)\longrightarrow0\quad(\eta\downarrow0).
+\]
+Here \(0\in W\cap D^j\) ensures \(T_W\ge1\).
+If \(T_W<k^r\), this is \(O(L^r\rho^m)\) for some \(\rho<1\)
+after choosing \(\eta\) small for fixed \(k,j\).
+
+If \(T_W=k^r\), every nonpivot coordinate on \(W\), expressed
+as a linear form in the pivot coordinates, maps \(D^r\) into
+\(D\). Evaluating it on the unit vectors shows that all its
+coefficients are nonnegative integers; evaluating at
+\((k-1,\ldots,k-1)\) shows that their sum is at most \(1\).
+Thus each nonpivot coordinate is zero or one of the pivot
+coordinates. If \(r<j\), fix one resulting relation: one row is
+zero on \(W\), or two rows agree on \(W\). It is not identically
+zero as a linear combination of the full digit rows, since the
+rows are distinct and nonzero. Its evaluation at the phases
+is of the form
+\[
+ Z=\sum_{i}d_iU_i,
+\]
+where \(d_i\) is supported on nonfrequent columns, not all zero,
+and \(|d_i|\le k-1\).
+For each \(d_i\ne0\), \(d_iU_i\) is uniform among the unit fractions
+modulo \(q_i'=q_i/\gcd(d_i,q_i)>1\). Thus \(Z\) is uniform among
+the unit fractions modulo \(Q'=\prod_{d_i\ne0}q'_i>1\), and it is
+independent of the selected frequent phases.
+If all the row phases in the relation lie in \((0,Ch)\), then
+\(\|Z\|_{\T}\le Ch\). The number of unit fractions with this property
+is at most \(2\lfloor ChQ'\rfloor\), since zero is not present.
+Consequently
+\[
+ \Prob(\|Z\|_{\T}\le Ch)
+ \le 2Ch\,\frac{Q'}{\varphi(Q')}
+ \le 2C(m+1)h.                                           \tag{2.1}\label{eq:rare}
+\]
+The last inequality follows by telescoping
+\(\prod_{i=1}^{t}p_i/(p_i-1)\le\prod_{i=1}^t(i+1)/i=t+1\).
+
+\smallskip
+\noindent\textit{Local counts.}
+Let \(J_1,\ldots,J_\ell\) be disjoint bounded intervals in
+\((0,\infty)\), and count the row phases in the intervals \(J_i/L\).
+For a mixed falling-factorial moment of total order \(j\),
+expand the moment over ordered distinct nonzero row labels.
+Tuples with \(r=j\) give the independent Haar interval
+probability, up to \(O(\epsilon_m)\) per tuple.
+Almost all of the \(L^j(1+o(1))\) possible tuples have \(r=j\):
+the deficient count is \(O(L^{j-1}\exp(g(\eta)m))=o(L^j)\)
+if \(g(\eta)<\log k\).
+If \(r<j\) and \(T_W<k^r\), the probability is
+\(O(L^{-r}+\epsilon_m)\) and its total contribution is \(o(1)\).
+If \(r<j\) and \(T_W=k^r\), all the interval constraints imply
+the rare event in \eqref{eq:rare} with \(h=L^{-1}\) and a fixed
+\(C\) depending on the intervals. Conditionally on unselected
+variables, the \(r\) pivot intervals have probability
+\(O(L^{-r})\) in the Haar model. Thus the total contribution is
+\[
+ O\bigl((m+1)L^{-1}\exp(g(\eta)m)+L^j\epsilon_m\bigr)=o(1).
+\]
+This holds for every fixed order \(j\). The mixed factorial
+moments therefore converge to those of independent Poisson
+variables of respective means \(|J_1|,\ldots,|J_\ell|\).
+The moment method applies since these distributions are
+moment-determinate. All errors are uniform in the prime powers.
+Taking the count in \((0,x/L]\) gives \(\Prob(LF>x)\to\e^{-x}\)
+for fixed \(x>0\). The argument applies to either choice of
+interval endpoints by the same coupling bound.
+
+\smallskip
+\noindent\textit{Fourth moment and the mean.}
+Let \(I=(0,h)\), \(0<h\le1\), and put \(x=Lh\) and
+\(N=\sum_{b\in\mathcal A}\ind_{\{\{b\cdot U\}\in I\}}\).
+Although the discrete mean need not equal \(Lh\) exactly,
+we expand \(\E(N-Lh)^4\) around that deterministic value.
+Classify each ordered tuple of four row occurrences by its
+\(j\) distinct rows, \(1\le j\le4\), and then by \(W\).
+Replacing the selected phases by Haar incurs total error
+\(O(L^4\epsilon_m)\), using the slowest of the four rates.
+
+For \(r=j\) the distinct rows are independent in the Haar model.
+A singleton occurrence cancels because its centered indicator
+has mean zero. The remaining multiplicity patterns (four
+equal, or two pairs) contribute \(O(Lh+L^2h^2)\).
+
+Suppose \(r<j\) and \(T_W<k^r\). Expand the four centered factors,
+so a term with \(t\) omitted occurrences comes with a factor \(h^t\).
+If \(r'\) is the rank of the row projections still tested,
+the probability of their intervals is \(O(h^{r'})\), conditionally
+on the unselected variables. Since \(t+r'\ge r\), the centered
+expectation is \(O(h^r)\). The total over this case is
+\(O(\sum_{1\le r\le3}\rho^m(Lh)^r)\); there is no strict-grid
+case with \(r=0\).
+
+Suppose \(r<j\) and \(T_W=k^r\). If \(r=3\), all four rows are
+distinct and the nonpivot coordinate is zero or repeated on
+\(W\). Therefore at least one pivot group is a singleton among
+the four row tests. Its Haar centered expectation vanishes
+conditionally on the unselected variables and the other pivot
+phases. If \(r\le2\), use the same expansion with \(t\) omitted
+occurrences. If \(t+r'\ge r+1\), the pivot bound is at most
+\(h^{r+1}\). Otherwise \(t+r'=r\), so exactly \(t\) distinct
+coordinates were deleted. The kernel in \(W\) of projection
+onto the remaining coordinates is then \(t\)-dimensional and
+equals the whole coordinate subspace on those deleted rows.
+Every relation annihilating \(W\) has zero coefficients on
+that coordinate subspace. In particular, the fixed nonzero
+rare relation used in \eqref{eq:rare} involves only remaining
+rows. It supplies an additional factor \(O((m+1)h)\), while the
+remaining pivots still supply the conditional factor \(h^{r'}\).
+Thus the centered expectation is \(O((m+1)h^{r+1})\).
+This argument includes the cases \(r=0\) and repeated labels.
+
+On \(N=0\) one has \((N-Lh)^4=x^4\). Sum the above estimates
+and divide by \(x^4\), taking \(\eta\) small enough that both
+\(\rho<1\) and \(g(\eta)<\log k\). Uniformly for \(1\le x\le L\),
+\[
+ \Prob(N=0)\llk
+  x^{-2}+x^{-3}+\frac{\rho^m}{x}
+  +\frac{(m+1)\exp(g(\eta)m)}{Lx}+L^4\epsilon_m.          \tag{2.2}\label{eq:tail}
+\]
+Since \(\Prob(LF>x)\le \Prob(N=0)\) for \(h=x/L\),
+integration on \([1,L]\) yields a uniform bound on \(\E(LF)\).
+In fact, the integrals of the last three terms on \([1,L]\)
+tend to zero. The integrals of the first two on \([A,L]\) are
+\(O(1/A)\). This gives uniform integrability as \(m\to\infty\);
+together with the exponential limit it proves
+\(\E(LF)\to1\). Integration against \(\beta x^{\beta-1}\) instead
+gives a uniform bound for \(\E[(LF)^\beta]\) for \(\beta>1\)
+sufficiently close to \(1\): require \(\beta<2\),
+\(\rho k^{\beta-1}<1\), and
+\(g(\eta)<(2-\beta)\log k\).
+For \(0\le\beta\le1\) the moment bound follows from Jensen's
+inequality. This completes the proof.
+\end{proof}
+
+
+\section{The adaptive upper bound}\label{sec:upper}
+
+We prove a slightly stronger statement. Set
+\[
+ S_{k,\beta,u}(X)=\sum_{1\le n\le X}t_k(n)^\beta u^{\omega(n)}.
+\]
+For \(0\le\beta\le1+\delta_k\) and \(u>0\) with \(|\log u|\le 10^{-3}\), fix the
+parameters as \(X\to\infty\). We will show
+\begin{equation}\label{eq:weighted}
+ S_{k,\beta,u}(X)\asymp_{k,\beta,u}
+ X^{1+\beta}(\log X)^{u/k^\beta-1}.
+\end{equation}
+Only the case \(\beta=u=1\) is needed for Theorem~\ref{thm:main}.
+
+\begin{lemma}[Uniform rough progression bound]\label{lem:sieve}
+Let \(z>1\), let \(s\ge1\) be an integer, and let \(a\) be a
+reduced class modulo \(s\). If \(z\le X^{1/100}\) and \(Y/s\ge
+X^{1/3}\), then, for all sufficiently large \(X\),
+\[
+ \#\{v\le Y : v\ge1,\ v\equiv a\bmod s,\ v\text{ is }z
+       \text{-rough}\}\ll \frac{Y}{\varphi(s)\log z}.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(1<z<2\), the trivial count suffices. For \(z\ge2\) let \(P\)
+be the product of the primes up to \(z\) that do not divide \(s\).
+For \(d\mid P\), \(d\le z\), use weights \(\lambda_d\) with
+\(\lambda_1=1\). If \(v\) is \(z\)-rough, the square of
+\(\sum_{d\mid v,\ d\mid P,\ d\le z}\lambda_d\) is \(1\);
+otherwise it is nonnegative. For each pair \(d,e\), the number
+of \(v\) in the reduced class divisible by \([d,e]\) is
+\(Y/(s[d,e])+O(1)\). This gives a bound of
+\[
+ \frac{Y}{s}\sum_{d,e}\frac{\lambda_d\lambda_e}{[d,e]}+
+ O\left(\left(\sum_d|\lambda_d|\right)^2\right).
+\]
+Writing \(y_\ell=\sum_{\ell\mid d}\lambda_d/d\),
+the main quadratic form is \(\sum_\ell\varphi(\ell)y_\ell^2\),
+by the identity \(\gcd(d,e)=\sum_{\ell\mid d,e}\varphi(\ell)\).
+All indices here are divisors of \(P\) at most \(z\). Choose
+\(y_\ell=\mu(\ell)/(\varphi(\ell)G)\), where
+\(G=\sum_{\ell\mid P,\ \ell\le z}1/\varphi(\ell)\).
+M\"obius inversion on this divisor-closed set gives
+\(\lambda_d=d\sum_{d\mid\ell}\mu(\ell/d)y_\ell\).
+In particular \(\lambda_1=1\), and the quadratic form is \(1/G\).
+Since \(P\) is squarefree,
+\[
+ |\lambda_d|
+ \le \frac{d}{G\varphi(d)}
+    \sum_{\substack{b\le z/d,\ b\mid P\\(b,d)=1}}\frac1{\varphi(b)}
+ \le \frac{d}{\varphi(d)}\le d .
+\]
+The error is consequently \(O(z^4)\).
+
+To lower-bound \(G\), take the product over primes \(p\le z^{1/8}\)
+not dividing \(s\) of \(1+1/(p-1)\). Under the normalized
+squarefree weights in this product, the expected log of the
+random divisor is
+\(\sum_{p\le z^{1/8},\,p\nmid s}\log(p)/p
+ \le (1/8)\log z+O(1)\), by Mertens' estimate. Markov's inequality
+keeps at least half the weight on divisors at most \(z\) for
+large \(z\); bounded \(z\) follows from \(G\ge1\).
+Mertens' product estimate then gives
+\[
+ G\gg \prod_{\substack{p\le z^{1/8}\\p\nmid s}}
+                    (1-1/p)^{-1}
+   \gg(\log z)\,\frac{\varphi(s)}s .
+\]
+It follows that \(Y/(sG)\ll Y/(\varphi(s)\log z)\).
+The error \(z^4\le X^{1/25}\) is absorbed because \(Y/s\ge
+X^{1/3}\). This is the usual Selberg upper-bound argument for
+the progression estimate used in \cite[Lemma 3.8]{ks}.
+\end{proof}
+
+\paragraph{CRT roots for a split modulus.}
+For \(n=sr\) with \((s,r)=1\), call a prime-power divisor
+\(q_i=p_i^{e_i}\Vert s\) active if \(p_i\ge k\), and let \(m(s)\)
+count the active primes. Impose \(v=0\bmod r\) and
+\(v=0\bmod q_i\) on any inactive block. On each active \(q_i\)
+choose \(v=-b_i\bmod q_i\) with \(b_i\in D\).
+Each such choice gives a root of \(P_k\) modulo \(n\).
+If \(v=rb\) and \(a=r^{-1}\bmod s\), the class of \(v/n=b/s\)
+in \(\T\) is
+\[
+ \sum_{q_i\ {\rm active}} b_i U_i(a),\qquad
+ U_i(a)=-\frac{a(s/q_i)^{-1}}{q_i}\pmod1,
+\]
+where the inverse in the numerator is taken modulo \(q_i\).
+The \(U_i(a)\) for a uniform unit \(a\bmod s\) have the law of
+Proposition~\ref{prop:crt}. Write \(F_s(a)\) for the first positive
+fraction from these labels, taking \(F_s=1\) when \(m(s)=0\).
+In the latter case the all-zero label has positive representative
+\(v=n\), so the bound is still valid. By the proposition
+(including that trivial case),
+\begin{equation}\label{eq:f_s}
+ \frac{t_k(n)}n\le F_s(r^{-1}),\qquad
+ \frac1{\varphi(s)}\sum_{a\in(\Z/s\Z)^\times}F_s(a)^\beta
+       \ll_{k,\beta} k^{-\beta m(s)}.
+\end{equation}
+The convention for \(s=1\) is one trivial class, with \(F_1=1\).
+
+\paragraph{Partitioning by the first acceptable cutoff.}
+Take \(z_j=X^{(1/100)2^{-j}}\), \(0\le j\le J\), where \(J\)
+is the first index with \(z_J<2\). For sufficiently large \(X\),
+\(J\ge1\) and \(z_J\ge\sqrt 2\). For each \(n\le X\), let \(s_j\)
+be its full \(z_j\)-smooth part, keeping all powers of all primes
+at most \(z_j\). Assign \(n\) to the first \(j\) with
+\(s=s_j\le X^{1/3}\). This exists since \(s_J=1\). Then \(r=n/s\)
+is \(z_j\)-rough and coprime to \(s\). Also
+\[
+ \omega(r)\le\frac{\log X}{\log z_j}=100\cdot2^j,\qquad
+ u^{\omega(r)}\le\exp(0.1\cdot2^j).
+\]
+Apply Lemma~\ref{lem:sieve} to \(r\le X/s\) in each reduced
+class. The progression length after division by \(s\) is at
+least \(X^{1/3}\). Average \eqref{eq:f_s} over those classes,
+using that inversion permutes them and \(t_k(n)\le X F_s(r^{-1})\).
+Apart from the factor \(\exp(0.1\cdot2^j)\), the bound at this
+cutoff is
+\begin{equation}\label{eq:unconditioned}
+ \ll_{k,\beta} \frac{X^{1+\beta}}{\log z_j}
+    \sum_{s\ {\rm is}\ z_j\text{-smooth}}
+       \frac{u^{\omega(s)}k^{-\beta m(s)}}{s}.
+\end{equation}
+For \(j=0\) this suffices. With \(B=u/k^\beta\), the sum is
+\(O_{k,\beta,u}((\log z_j)^B)\): the local factors for \(p\ge k\)
+are \(1+B/(p-1)=1+B/p+O(p^{-2})\); the remaining primes
+supply a bounded factor. This follows from Mertens' estimate,
+uniformly down to \(z_j=\sqrt2\).
+
+For \(j\ge1\), the preceding cutoff failed, i.e.\
+\(s_{j-1}>X^{1/3}\). Put \(\theta=1/(10\log z_{j-1})\),
+which satisfies \(0<\theta<1/4\). In particular
+\(X^{-\theta/6}=\exp(-(5/6)2^j)\).
+There are two cases.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(s>X^{1/6}\), use Rankin's bound on the \(s\)-sum in
+\eqref{eq:unconditioned}. The saving is \(X^{-\theta/6}\).
+The tilted Euler sum, with \(s^{-1+\theta}\) in place of \(s^{-1}\),
+is \(O_{k,\beta,u}((\log z_j)^B)\) as before. Indeed,
+\(p^\theta-1\ll\theta\log p\) for \(p\le z_j\), and
+\(\sum_{p\le z_j}(\log p)/p\ll\log z_j\). The terms from prime
+powers of exponent at least two are uniformly summable
+because \(\theta<1/4\).
+\item If \(s\le X^{1/6}\), the part of \(r\) supported on
+\(z_j<p\le z_{j-1}\) exceeds \(X^{1/6}\). It has a divisor
+\(d\) satisfying \(X^{1/6}<d\le X^{1/6}z_{j-1}\): multiply
+its prime factors with repetitions until first crossing
+\(X^{1/6}\). For each such \(d\), sieve \(r/d\) up to \(X/(sd)\);
+it is \(z_j\)-rough, and multiplication by \(d\) permutes the
+reduced classes modulo \(s\). Here
+\(X/(s^2d)\ge X^{1/2-1/100}\), so Lemma~\ref{lem:sieve}
+still applies. Thus the new bound is at most
+\eqref{eq:unconditioned} times the harmonic sum over candidate
+divisors \(d\), up to the factor from \(u^{\omega(r)}\) already
+separated. Dropping the upper cap in this positive harmonic
+sum after the sieve is harmless, and gives
+\[
+ \sum_{\substack{d>X^{1/6}\\p\mid d\Rightarrow z_j<p\le z_{j-1}}}
+       \frac1d
+ \le X^{-\theta/6}
+       \prod_{z_j<p\le z_{j-1}}(1-p^{-1+\theta})^{-1}
+ \ll X^{-\theta/6}.
+\]
+The product is bounded by Mertens' estimate and
+\(\log z_{j-1}/\log z_j=2\), since \(p^\theta\le \e^{1/10}\)
+on the band and the higher terms in its logarithm are
+uniformly summable.
+\end{enumerate}
+In both cases the Rankin saving absorbs the cost from
+\(u^{\omega(r)}\). The total upper bound follows because
+\[
+ \sum_{j\ge1} \exp(-(5/6-0.1)2^j)\,2^{j(1-B)}<\infty
+\]
+and \(\log z_j=(\log X)2^{-j}/100\).
+
+
+\section{The lower bound}\label{sec:lower}
+
+Take squarefree \(s\le X^{1/4}\), all of whose prime factors
+are greater than \(k\) (the value \(s=1\) is allowed). Consider
+\(n=ps\) for primes \(p\) in \((X/(2s),X/s]\).
+For large \(X\), \(p\) is greater than all primes of \(s\).
+The prime number theorem gives at least \(c X/(s\log X)\)
+such primes, with a uniform absolute \(c>0\). Write
+\(m=\omega(s)\) and, with a positive small constant
+\(\lambda\) to be chosen, put
+\[
+ \Delta_s=\lambda\,\frac{\varphi(s)}{s k^m}.
+\]
+
+Suppose there is a start \(1\le v\le\Delta_s X\) with
+\(ps\mid P_k(v)\). Since the primes dividing \(ps\) are
+greater than \(k\), each divides exactly one of the factors
+of \(P_k(v)\). Write \(j\in D\) for the shift corresponding
+to \(p\), and \(i_\ell\in D\) for the shift corresponding to
+\(\ell\mid s\). For a fixed assignment of these shifts define
+\(d=\prod_{\ell\mid s\,:\, i_\ell=j}\ell\).
+Then \(v+j=pdw\) for a positive integer \(w\). As
+\(\varphi(s)\ge k^m\), we have \(\Delta_s X\ge\lambda X/s\),
+which is at least \(2k\) uniformly for all sufficiently large
+\(X\). It follows from \(v+j\le(3/2)\Delta_s X\) and
+\(p>X/(2s)\) that \(w\le 3\Delta_s s/d\).
+For each \(\ell\mid s/d\), the congruence for this assignment
+is
+\[
+  pdw\equiv j-i_\ell\pmod{\ell}.
+\]
+Its right side is nonzero modulo \(\ell\). If \(w\) is not
+coprime to \(s/d\), the system is impossible; otherwise it
+gives one reduced class for \(p\bmod s/d\).
+Brun--Titchmarsh \cite{mv}, applied in the interval of length
+\(X/(2s)\) and with modulus \(s/d\le X^{1/4}\), gives at most
+\(O(X/(s\varphi(s/d)\log X))\) primes in each class (for modulus
+\(1\), the prime number theorem also suffices). The bound is
+uniform since the interval length divided by the modulus
+is \(\gg X^{1/2}\). Summing over \(w\) bounds the number of
+bad primes for the fixed assignment by
+\[
+ \ll \frac{X}{s\log X}
+        \frac{\Delta_s(s/d)}{\varphi(s/d)}
+ \le O\left(\frac{X}{s\log X}
+            \frac{\Delta_s s}{\varphi(s)}\right).
+\]
+There are \(k^{m+1}\) assignments, so the union costs at most
+\(Ck\lambda X/(s\log X)\) for an absolute \(C\).
+Choose \(\lambda>0\) small in terms of \(k\). A fixed positive
+proportion of the candidate primes consequently have
+\(t_k(ps)>\Delta_s X\). Each \(n\) is counted at most once,
+since \(p\) is uniquely its largest prime factor.
+
+For \(\beta\ge0\), use \(u^{\omega(ps)}=u^{m+1}\) and raise the
+threshold to \(\beta\). This gives the lower bound
+\begin{equation}\label{eq:lower_sum}
+ S_{k,\beta,u}(X)
+ \gg_{k,\beta,u}\frac{X^{1+\beta}}{\log X}
+   \sum_{\substack{s\le X^{1/4}\\ s\ {\rm squarefree}\\
+                   \ell\mid s\Rightarrow \ell>k}}
+       \frac{B^{\omega(s)}}s\left(\frac{\varphi(s)}s\right)^\beta,
+       \qquad B=\frac{u}{k^\beta}.
+\end{equation}
+Restrict to factors \(\ell\le X^{1/32}\).
+Without the condition \(s\le X^{1/4}\), the remaining Euler
+product is of order \((\log X)^B\) by Mertens: its local factor
+is \(1+B(1-1/\ell)^\beta/\ell=1+B/\ell+O_{\beta,B}(\ell^{-2})\).
+Normalize its positive weights to a probability measure.
+The expected \(\log s\) is at most
+\[
+ B\sum_{\ell\le X^{1/32}}\frac{\log\ell}{\ell}
+ = \frac{B}{32}\log X+O_B(1).
+\]
+In our parameter range \(B\le \e^{10^{-3}}<2\), so Markov's
+inequality leaves at least half of the mass on \(s\le X^{1/4}\)
+for large \(X\). Inserting this in \eqref{eq:lower_sum} proves
+the lower bound in \eqref{eq:weighted} and finishes
+Theorem~\ref{thm:main}.
+
+\section{Consequences and a variant}
+
+\begin{corollary}\label{cor:factor}
+Sample \(n\le X\) with probability proportional to \(t_k(n)\).
+With \(\mathcal L=\log\log X\), for each fixed \(k\ge2\),
+\[
+ \frac{\omega(n)}{\mathcal L}\xrightarrow[]{\ \Prob\ }\frac1k,
+ \qquad
+ \frac{\log(t_k(n)/X)}{\mathcal L}
+             \xrightarrow[]{\ \Prob\ }-\frac{\log k}k.
+\]
+The probabilities of deviations by any fixed positive amount
+are \(O((\log X)^{-c})\) for some \(c>0\) depending on the
+deviation and \(k\).
+\end{corollary}
+
+\begin{proof}
+In the \(t_k\)-weighted measure, \eqref{eq:weighted} with
+\(u=\e^\lambda\) and \(\beta=1\) bounds the exponential moment
+of \(\omega(n)\) by \(O_{k,\lambda}((\log X)^{(\e^\lambda-1)/k})\), for
+each sufficiently small fixed \(|\lambda|\).
+Its exponent has derivative \(1/k\) at \(\lambda=0\).
+Likewise the moment of \((t_k(n)/X)^\lambda\), obtained
+using \(\beta=1+\lambda\) and \(u=1\), is
+\(O_{k,\lambda}((\log X)^{k^{-(1+\lambda)}-1/k})\).
+The derivative at \(\lambda=0\) is \(-(\log k)/k\).
+For either variable and any \(\varepsilon>0\), exponential
+Markov with sufficiently small positive \(\lambda\) gives a
+strictly negative exponent after subtracting
+\(\lambda(\text{derivative}+\varepsilon)\); a small negative
+\(\lambda\) gives the corresponding lower-tail estimate.
+\end{proof}
+
+Thus in the weighted mean, most of the contribution comes from
+moduli with substantially fewer than the usual number
+\(\log\log X\) of distinct prime factors.
+
+\begin{corollary}[Fixed shift sets]
+For a fixed finite set \(D\) of \(k\ge2\) distinct nonnegative
+integers containing \(0\), put
+\(P_D(v)=\prod_{b\in D}(v+b)\) and
+\(t_D(n)=\min\{v\ge1:n\mid P_D(v)\}\). Then
+\[
+ \sum_{n\le X}t_D(n)\asymp_D \frac{X^2}{(\log X)^{1-1/k}} .
+\]
+\end{corollary}
+
+\begin{proof}
+For the uniform first-moment bound from Proposition~\ref{prop:crt},
+use this digit set and assume \(q_i>\max D\). The only use of the consecutive digits in
+the rank argument was to show that a linear form mapping
+\(D^r\) to \(D\) is a projection or zero. Evaluating the form
+at a single coordinate equal to \(\max D\) shows its
+coefficients are nonnegative; using all coordinates equal
+to \(\max D\) bounds their sum by \(1\). If a coefficient
+is strictly between \(0\) and \(1\), placing the smallest
+positive digit in its coordinate gives a forbidden positive
+value below that digit. Hence each coefficient is \(0\) or
+\(1\), as required. The estimates for the first-moment bound
+otherwise remain unchanged (use \(\max D\) for the rare coefficients).
+In the upper-bound construction, activate only primes
+\(p>\max D\); there are at most finitely many additional
+inactive primes. All estimates of Euler products therefore
+have the same exponents. In the lower bound require
+\(\ell>\max(k,\max D)\), so a prime cannot divide two factors.
+Use shifts in \(D\) and the same \(k^{m+1}\) assignments;
+the inequality \(v+j\le(3/2)\Delta_s X\) holds uniformly
+for \(X\) large in terms of \(D\). The progression argument
+and the Euler product are unchanged except for constants.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{eh}
+P.~Erd\H{o}s and R.~R.~Hall,
+\emph{On some unconventional problems on the divisors of integers},
+J. Austral. Math. Soc. Ser. A \textbf{25} (1978), 479--485.
+\href{https://www.renyi.hu/~p_erdos/1978-26.pdf}{Author archive}.
+\bibitem{problem394}
+T.~F.~Bloom, \emph{Erd\H{o}s Problems, Problem 394}.
+\url{https://www.erdosproblems.com/394}.
+\bibitem{snyder}
+C.~Snyder, \emph{Erd\H{o}s Problem 394}, Star Fleet Math;
+\href{https://www.starfleetmath.com/}{proof report} and
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/394.lean}{Formal Conjectures entry with Lean references}.
+\bibitem{pickhardt}
+R.~Pickhardt, \emph{Erdos Problem 394 and the average order of
+\(t_2\): a counterexample to the strong form}, preprint, 2026.
+\href{https://paratelligent.com/research/papers/erdos-problem-394-and-the-average-order-of-t-2-a-counterexample-6CWZNbA5}{Preprint page}.
+\bibitem{gk}
+A.~Granville and P.~Kurlberg,
+\emph{Poisson statistics via the Chinese remainder theorem},
+Adv. Math. \textbf{218} (2008), 2013--2042.
+\href{https://kurlberg.github.io/eprints/crt.pdf}{Author copy}.
+\bibitem{matang}
+J.~Ma and Q.~Tang,
+\emph{An Erd\H{o}s problem on random subset sums in finite abelian groups},
+\href{https://arxiv.org/abs/2602.05768}{arXiv:2602.05768}.
+\bibitem{ks}
+E.~Kowalski and K.~Soundararajan,
+\emph{Equidistribution from the Chinese Remainder Theorem},
+Adv. Math. (2021), 107776.
+\href{https://doi.org/10.1016/j.aim.2021.107776}{DOI}
+\(\cdot\) \href{https://arxiv.org/abs/2003.12965}{arXiv:2003.12965}.
+\bibitem{mv}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+\href{https://doi.org/10.1112/S0025579300004708}{DOI}.
+\end{thebibliography}
+\end{document}
+

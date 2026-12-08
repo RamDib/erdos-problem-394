@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rad}{\operatorname{rad}}
+\title{Conditional pointwise bounds for roots of divisible blocks}
+\author{}
+\date{}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\maketitle
+\noindent
+The two-sided mean-order theorem and its fixed-shift extension do not use
+$abc$. Here $abc$ has a different role: it bounds the location and
+separation of roots for an \emph{individual} modulus. The bounds become
+useful when the modulus is large relative to its radical. They do not
+improve the mean-order exponent of Erd\H{o}s Problem 394.
+
+\paragraph{Hypothesis and notation.}
+Write $\rad(m)=\prod_{p\mid m}p$ for $m\ge1$.
+We assume the usual $abc$ inequality for coprime positive integers $a,b$:
+for every $\varepsilon>0$ there is $C_\varepsilon>0$ such that
+$a+b\le C_\varepsilon\rad(ab(a+b))^{1+\varepsilon}$.
+Equivalently, for each fixed $0<u<1$ there exists $K=K_u>0$ with
+\begin{equation}\label{eq:abc}
+ (a+b)^u \le K\rad(ab(a+b)).
+\end{equation}
+Indeed, take $\varepsilon=u^{-1}-1$ and $K=C_\varepsilon^u$.
+If $M\mid W$ with $W>0$, a useful elementary inequality is
+\begin{equation}\label{eq:budget}
+ M\rad(W)\le\rad(M) W:
+\end{equation}
+writing $W=Mv$, we have $\rad(W)\le\rad(M)\rad(v)\le\rad(M)v$.
+
+\begin{theorem}[Spacing for two factors]\label{thm:gap}
+Let $M,h,t$ be positive integers with $t>h$, and suppose that both $x$ and
+$x+t$ satisfy $M\mid z(z+h)$. Then
+\[
+ M\mid t(t^2-h^2).
+\]
+Under \eqref{eq:abc},
+\[
+ M\le K h^2\rad(M) t^{3-2u}.
+\]
+For $h=1$ the latter applies to \emph{every} pair at distance at least
+two. The distance-one exception cannot be removed: $M-1,M$ are roots.
+\end{theorem}
+\begin{proof}
+Put $y=x+t$ and $P(z)=z(z+h)$. The integer polynomial identity
+\[
+ t(t^2-h^2)=(y-3x-h)P(y)+(3y-x+h)P(x)
+\]
+gives the divisibility, including at primes dividing $h$.
+
+For the size estimate, first observe that for any $s,j>0$,
+\begin{equation}\label{eq:pair}
+ (s+j)^u \le K j\rad\big(s(s+j)\big).
+\end{equation}
+Indeed, set $d=\gcd(s,j)$ and apply \eqref{eq:abc} to $a=s/d$,
+$b=j/d$. Each prime dividing $a(a+b)$ divides $s(s+j)$.
+As $d^u\le d$, this gives \eqref{eq:pair}, with no coprimality
+restriction on $s,j$. Now take $s=t^2-h^2$ and $j=h^2$.
+The radical of $(t^2-h^2)t^2$ is the radical of $V=t(t^2-h^2)$.
+Thus $t^{2u}\le K h^2\rad(V)$. Apply \eqref{eq:budget} with
+$W=V$ and use $V\le t^3$.
+
+In particular, if $h=1$ and $x<y<z$ are three roots, then
+$M\le K\rad(M)(z-x)^{3-2u}$, since $z-x\ge2$.
+\end{proof}
+
+\begin{theorem}[Uniformity in the shift pattern]\label{thm:shift}
+Let $D$ be any finite set of nonnegative integers, with $0,H\in D$,
+$H=\max D>0$, and $k=|D|$. For $x\ge1$ put
+$W_D(x)=\prod_{d\in D}(x+d)$. If $M\ge1$ divides $W_D(x)$, then any
+pair $d<e$ in $D$ gives
+\begin{equation}\label{eq:opt}
+ M(x+e)^u\le K(e-d)\rad(M) W_D(x).
+\end{equation}
+In particular, if $R_D(M)$ is the least positive $x$ with
+$M\mid W_D(x)$, then
+\begin{equation}\label{eq:span}
+ M \le K H\rad(M)\big(R_D(M)+H\big)^{k-u}.
+\end{equation}
+The constant in both bounds is the same $K$ as in \eqref{eq:abc};
+the shifts, $k$, and $M$ need not be fixed in advance.
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:pair} to $s=x+d$ and $j=e-d$. Every prime of
+$(x+d)(x+e)$ divides $W_D(x)$, so \eqref{eq:budget} yields
+\eqref{eq:opt}. For \eqref{eq:span} choose $(d,e)=(0,H)$ and use
+$W_D(x)\le(x+H)^k$. The least root exists because $x=M$ is admissible.
+\end{proof}
+
+\begin{corollary}[An exact-product finiteness criterion]\label{cor:finite}
+Suppose $D_n,H_n,k_n$ satisfy the hypotheses of Theorem~\ref{thm:shift}
+at each $n$, let $f_n\ge1$ and $g_n\ge0$ be integers, and fix
+$0<u<1$. If for every $C>0$, eventually in $n$,
+\[
+ (C H_n\rad(f_n)g_n)^{k_n} < (f_ng_n)^u,
+\]
+then only finitely many $n$ admit a positive integer solution of
+$W_{D_n}(x)=f_ng_n$.
+\end{corollary}
+\begin{proof}
+At a solution, \eqref{eq:opt} for $M=f_n$ and the two extreme shifts gives
+$(x+H_n)^u\le K H_n\rad(f_n)g_n$. Since
+$f_ng_n=W_{D_n}(x)\le(x+H_n)^{k_n}$, one necessarily has
+$(f_ng_n)^u\le(K H_n\rad(f_n)g_n)^{k_n}$, contrary to the hypothesis
+for $C=K$ and all large $n$. No independence or coprimality of $f_n,g_n$
+is required.
+\end{proof}
+
+\begin{theorem}[Separation of adjacent first starts]\label{thm:adjacent}
+Write $t_j(M)$ for the least positive $x$ such that
+$M\mid x(x+1)\cdots(x+j-1)$.
+\begin{enumerate}
+\item Let $k\ge1$, $M\ge1$, and $t_{k+1}(M)>1$. If every prime
+dividing $M$ is at least $2k$, then unconditionally
+\[
+ t_k(M)-t_{k+1}(M)=1
+ \quad\text{or}\quad
+ t_k(M)-t_{k+1}(M)\ge k+t_{2k}(M).
+\]
+\item For \emph{every} $M\ge1$, set $d=t_2(M)-t_3(M)$. Under $abc$,
+for each $0<\eta<8$ there exists $C_\eta>0$, independent of $M$,
+such that
+\[
+ d\le2 \quad\text{or}\quad M\le C_\eta\rad(M) d^{1+\eta}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the first assertion put $x=t_{k+1}(M)$, $y=t_k(M)$ and $d=y-x$.
+We have $y\ge x>1$ by extending a block to the right. Extending the
+block at $y$ to the left gives $x\le y-1$. For each prime power
+$p^e\parallel M$, precisely one offset $a\in[0,k]$ and one
+$b\in[0,k-1]$ satisfy $p^e\mid x+a,y+b$, respectively:
+two distinct factors in the same block differ by less than $p$.
+
+If $d\le k$, then $a\equiv d+b\pmod{p^e}$, and both offsets lie in
+$[0,2k-1]$. Hence $a=d+b\ge1$, so $p^e$ divides one of
+$x+1,\dots,x+k$. This holds for every such prime power, giving
+$y\le x+1$ and thus $d=1$. If $d>k$, then $p^e\mid d+b-a$ and
+$d+b-a$ lies in the positive block $[d-k,d+k-1]$.
+Hence $M$ divides its product, so $d-k\ge t_{2k}(M)$.
+
+For the second assertion suppose $d\ge3$ and put $x=t_3(M)$,
+$y=t_2(M)$, $V=(d-2)(d-1)d(d+1)$. Crucially, no prime-size
+restriction is needed here. With $P=x(x+1)(x+2)$ and $S=y(y+1)$,
+direct expansion gives
+\[
+ V=(x-4y-1)P+(6x^2-4xy+10x+y^2-3y+2)S.
+\]
+Thus $M\mid V$. The following identity exploits all four factors:
+\[
+ A=d^2(d^2-4)^3,\qquad
+ B=A+27=(d^2-1)^2 q,\qquad q=(d^2-5)^2+2.
+\]
+Every prime of $AB$ divides $V(d+2)q$, so
+$\rad(AB)\le\rad(V)(d+2)q$.
+Use \eqref{eq:pair} with $s=A$, $j=27$. For $d\ge3$ we have
+$d^8\le8B$, $(d+2)q\le2d^5$ and $V\le d^4$.
+Consequently
+\[
+ M d^{8u}\le 8 M B^u
+ \le 216 M\rad(V)(d+2)q
+        \cdot K
+ \le 432K\rad(M)d^9,
+\]
+where the last step uses \eqref{eq:budget}.
+Choosing $u=1-\eta/8$ gives the assertion with $C_\eta=432K_u$.
+\end{proof}
+
+\paragraph{Formal statements.}
+The Lean module \texttt{ABCExtension} contains the elementary
+divisibility, the conditional bounds, the adjacent-width gap statements, and the eventual obstruction.
+The $abc$ inequality is a hypothesis of the theorems, not a new axiom
+and not an input to the mean-order formalization.
+\end{document}
